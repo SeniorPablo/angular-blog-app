@@ -1,0 +1,105 @@
+/**
+ * post-list.css - Estilos de la página lista de posts
+ * Ubicación: src/app/pages/post-list/post-list.css
+ *
+ * Grid responsive de cards para los posts.
+ * Cada card es un enlace clickeable al detalle del post.
+ */
+
+:host {
+  display: block;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  color: #1a1a2e;
+  margin: 0 0 0.5rem 0;
+}
+
+.page-header p {
+  color: #6b7280;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ============================================
+   GRID DE POSTS
+   ============================================ */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ============================================
+   CARD DE CADA POST
+   ============================================ */
+.post-card {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.post-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.post-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.post-title {
+  font-size: 1.125rem;
+  color: #1a1a2e;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+}
+
+.post-excerpt {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.meta-separator {
+  color: #d1d5db;
+}
+
+.no-posts {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 1rem;
+  grid-column: 1 / -1;
+  padding: 3rem;
+}

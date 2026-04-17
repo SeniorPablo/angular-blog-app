@@ -1,0 +1,76 @@
+<!--
+  home.html - Template de la página de inicio
+  Ubicación: src/app/pages/home/home.html
+
+  Página de bienvenida con enlaces a las secciones del blog.
+
+  CONCEPTO CLAVE: routerLink
+
+  En React:
+    import { Link } from 'react-router-dom';
+    <Link to="/posts">Ver posts</Link>
+
+  En Angular:
+    <a routerLink="/posts">Ver posts</a>
+
+  routerLink convierte un <a> normal en un enlace SPA.
+  Sin routerLink, el <a href="/posts"> recargaría toda la página.
+  Con routerLink, Angular intercepta el click y navega
+  sin recargar, actualizando solo el contenido.
+
+  Es exactamente lo que <Link> hace en React Router.
+-->
+
+<section class="hero">
+  <h1>Bienvenido al Blog Angular</h1>
+  <p>Un mini blog construido para aprender Single Page Application con Angular 21</p>
+
+  <!--
+    routerLink="/posts" → Navega a /posts sin recargar.
+
+    React:   <Link to="/posts">Explorar Posts</Link>
+    Angular: <a routerLink="/posts">Explorar Posts</a>
+
+    La diferencia visual es mínima:
+    - React usa un componente <Link>
+    - Angular usa una directiva sobre <a>
+    
+    Pero el resultado es idéntico: navegación SPA.
+  -->
+  <a routerLink="/posts" class="cta-button">Explorar Posts</a>
+</section>
+
+<section class="features">
+
+  <!--
+    Cada card es un enlace a una sección diferente.
+    Usamos routerLink en cada uno para navegar.
+  -->
+  <div class="feature-grid">
+
+    <a routerLink="/posts" class="feature-card">
+      <span class="feature-icon">📝</span>
+      <h3>Posts</h3>
+      <p>Explora artículos sobre Angular, React y desarrollo web</p>
+    </a>
+
+    <a routerLink="/about" class="feature-card">
+      <span class="feature-icon">👋</span>
+      <h3>Sobre Nosotros</h3>
+      <p>Conoce al equipo detrás del blog</p>
+    </a>
+
+    <!--
+      Este enlace va a /admin que está protegido por authGuard.
+      Cuando el usuario haga click, el guard se ejecutará
+      ANTES de cargar la página.
+    -->
+    <a routerLink="/admin" class="feature-card">
+      <span class="feature-icon">🔐</span>
+      <h3>Admin</h3>
+      <p>Panel de administración (ruta protegida con guard)</p>
+    </a>
+
+  </div>
+
+</section>

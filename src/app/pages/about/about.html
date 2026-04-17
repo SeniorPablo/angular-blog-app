@@ -1,0 +1,60 @@
+<!--
+  about.html - Template de la página Sobre Nosotros
+  Ubicación: src/app/pages/about/about.html
+
+  Página estática sin lógica.
+  Solo HTML y un routerLink para navegar de vuelta.
+-->
+
+<section class="about-page">
+
+  <header class="page-header">
+    <h1>Sobre Nosotros</h1>
+    <p>Conoce al equipo detrás del Blog Angular</p>
+  </header>
+
+  <div class="about-content">
+
+    <div class="about-section">
+      <h2>Nuestra Misión</h2>
+      <p>
+        Este blog nació como un proyecto educativo para aprender
+        Angular 21 viniendo de React. Cada artículo explora un
+        concepto de Angular comparándolo con su equivalente en React,
+        haciendo la transición más natural y comprensible.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h2>¿Por qué Angular?</h2>
+      <p>
+        Angular ofrece una experiencia "batteries included" donde
+        el routing, los formularios, las peticiones HTTP y el testing
+        vienen integrados. A diferencia de React donde eliges cada
+        librería por separado, Angular te da un framework completo
+        con opiniones claras sobre cómo estructurar tu app.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h2>Tecnologías</h2>
+      <p>
+        Este proyecto usa Angular 21 con Standalone Components,
+        Signals para el manejo de estado reactivo, Angular Router
+        para la navegación SPA, y Guards para proteger rutas.
+        Todo construido paso a paso desde cero.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="about-cta">
+    <!--
+      routerLink para volver a los posts.
+      Navegación SPA sin recargar la página.
+    -->
+    <a routerLink="/posts" class="cta-button">Explorar Posts</a>
+    <a routerLink="/" class="cta-link">Volver al Inicio</a>
+  </div>
+
+</section>

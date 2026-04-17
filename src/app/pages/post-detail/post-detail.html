@@ -1,0 +1,126 @@
+<!--
+  post-detail.html - Template de la página detalle de un post
+  Ubicación: src/app/pages/post-detail/post-detail.html
+
+  Muestra el contenido completo de un post o un mensaje de error
+  si no se encuentra.
+
+  EN REACT:
+
+    function PostDetail() {
+      const { id } = useParams();
+      const post = getById(Number(id));
+
+      if (!post) {
+        return (
+          <div>
+            <h2>Post no encontrado</h2>
+            <Link to="/posts">Volver a posts</Link>
+          </div>
+        );
+      }
+
+      return (
+        <article>
+          <Link to="/posts">← Volver a Posts</Link>
+          <img src={post.imageUrl} alt={post.title} />
+          <h1>{post.title}</h1>
+          <span>{post.author} • {post.date}</span>
+          <p>{post.content}</p>
+        </article>
+      );
+    }
+
+  En Angular usamos @if/@else para el mismo patrón.
+-->
+
+<!--
+  @if / @else — Renderizado condicional con dos ramas.
+
+  React:
+    {post ? <Article ... /> : <NotFound />}
+
+  Angular:
+    @if (post()) { ... } @else { ... }
+
+  post() se llama como función porque es un computed (Signal).
+-->
+@if (post(); as postData) {
+
+  <!--
+    "as postData" es un alias local.
+
+    Esto es como hacer destructuring en React:
+      const postData = post;
+
+    Sin el alias, tendrías que escribir post() en cada lugar.
+    Con el alias, usas postData directamente (sin paréntesis).
+
+    Es una conveniencia de Angular para no repetir
+    la llamada al Signal en cada interpolación.
+
+    React no necesita esto porque las variables
+    ya son valores directos, no funciones.
+  -->
+
+  <article class="post-detail">
+
+    <!--
+      Enlace para volver a la lista.
+
+      React:   <Link to="/posts">← Volver</Link>
+      Angular: <a routerLink="/posts">← Volver</a>
+    -->
+    <a routerLink="/posts" class="back-link">← Volver a Posts</a>
+
+    <img
+      [src]="postData.imageUrl"
+      [alt]="postData.title"
+      class="post-hero-image"
+    />
+
+    <header class="post-header">
+      <h1>{{ postData.title }}</h1>
+
+      <div class="post-meta">
+        <span class="post-author">{{ postData.author }}</span>
+        <span class="meta-separator">•</span>
+        <span class="post-date">{{ postData.date }}</span>
+      </div>
+    </header>
+
+    <!--
+      Contenido del post.
+
+      Usamos un <div> con la clase post-body para aplicar
+      estilos de tipografía al contenido.
+
+      En una app real, si el contenido fuera HTML,
+      usarías [innerHTML]="postData.content" que es
+      el equivalente a dangerouslySetInnerHTML en React.
+
+      React:   <div dangerouslySetInnerHTML={{ __html: content }} />
+      Angular: <div [innerHTML]="content"></div>
+
+      Pero como nuestro contenido es texto plano, usamos
+      interpolación normal con {{ }}.
+    -->
+    <div class="post-body">
+      <p>{{ postData.content }}</p>
+    </div>
+
+  </article>
+
+} @else {
+
+  <!--
+    Caso cuando el post no existe.
+    Por ejemplo, si el usuario navega a /posts/999.
+  -->
+  <div class="not-found">
+    <h2>Post no encontrado</h2>
+    <p>El post que buscas no existe o fue eliminado.</p>
+    <a routerLink="/posts" class="back-link">← Volver a Posts</a>
+  </div>
+
+}

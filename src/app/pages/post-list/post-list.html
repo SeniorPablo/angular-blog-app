@@ -1,0 +1,116 @@
+<!--
+  post-list.html - Template de la página lista de posts
+  Ubicación: src/app/pages/post-list/post-list.html
+
+  Muestra todos los posts como cards con enlaces al detalle.
+
+  EN REACT:
+
+    function PostList() {
+      const { posts } = usePosts();
+
+      return (
+        <div>
+          <h1>Posts</h1>
+          <div className="post-grid">
+            {posts.map(post => (
+              <Link key={post.id} to={`/posts/${post.id}`}>
+                <article>
+                  <img src={post.imageUrl} alt={post.title} />
+                  <h2>{post.title}</h2>
+                  <p>{post.excerpt}</p>
+                  <span>{post.author} • {post.date}</span>
+                </article>
+              </Link>
+            ))}
+          </div>
+        </div>
+      );
+    }
+-->
+
+<section class="post-list-page">
+
+  <header class="page-header">
+    <h1>Todos los Posts</h1>
+    <p>Artículos sobre Angular, React y desarrollo web</p>
+  </header>
+
+  <div class="post-grid">
+
+    <!--
+      @for con routerLink dinámico.
+
+      React:   {posts.map(post => <Link key={post.id} to={`/posts/${post.id}`}>)}
+      Angular: @for (post of posts; track post.id) { <a [routerLink]="..."> }
+
+      ROUTERLINK DINÁMICO:
+
+      Cuando el valor es fijo usas routerLink sin corchetes:
+        routerLink="/posts"
+
+      Cuando el valor es dinámico usas [routerLink] con corchetes:
+        [routerLink]="['/posts', post.id]"
+
+      [routerLink] recibe un ARRAY de segmentos de ruta.
+      Angular los une para formar la URL: /posts/1, /posts/2, etc.
+
+      React:   to={`/posts/${post.id}`}     (template string)
+      Angular: [routerLink]="['/posts', post.id]"  (array de segmentos)
+
+      La ventaja del array es que Angular codifica cada segmento
+      automáticamente (URL encoding), evitando problemas con
+      caracteres especiales.
+    -->
+    @for (post of posts; track post.id) {
+
+      <a [routerLink]="['/posts', post.id]" class="post-card">
+
+        <!--
+          [src]="post.imageUrl" → Binding de propiedad.
+          Bindea el atributo src del img al valor de post.imageUrl.
+
+          React:   <img src={post.imageUrl} alt={post.title} />
+          Angular: <img [src]="post.imageUrl" [alt]="post.title" />
+
+          ¿Cuándo usar [atributo] vs atributo normal?
+          - [src]="post.imageUrl"  → valor DINÁMICO (viene de una variable)
+          - src="imagen.png"       → valor ESTÁTICO (string fijo)
+
+          En React SIEMPRE usas {} para valores dinámicos.
+          En Angular usas [] para lo mismo.
+        -->
+        <img
+          [src]="post.imageUrl"
+          [alt]="post.title"
+          class="post-image"
+        />
+
+        <div class="post-content">
+          <h2 class="post-title">{{ post.title }}</h2>
+          <p class="post-excerpt">{{ post.excerpt }}</p>
+
+          <div class="post-meta">
+            <!--
+              Interpolación múltiple en una línea.
+
+              React:   <span>{post.author} • {post.date}</span>
+              Angular: <span>{{ post.author }} • {{ post.date }}</span>
+            -->
+            <span>{{ post.author }}</span>
+            <span class="meta-separator">•</span>
+            <span>{{ post.date }}</span>
+          </div>
+        </div>
+
+      </a>
+
+    } @empty {
+
+      <p class="no-posts">No hay posts disponibles.</p>
+
+    }
+
+  </div>
+
+</section>

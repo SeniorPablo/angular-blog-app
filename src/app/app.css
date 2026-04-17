@@ -1,0 +1,96 @@
+/**
+ * app.css - Estilos del layout principal y navbar
+ * Ubicación: src/app/app.css
+ *
+ * Este archivo solo maneja:
+ * - La barra de navegación (siempre visible)
+ * - El contenedor del contenido dinámico
+ *
+ * Cada página maneja sus propios estilos internamente.
+ * Esto es igual a tener un Layout.module.css en React
+ * que solo estiliza el shell de la app.
+ */
+
+:host {
+  display: block;
+  min-height: 100dvh;
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.nav-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-logo:hover {
+  color: #6366f1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  padding: 0.5rem 1rem;
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-link:hover {
+  color: #1a1a2e;
+  background-color: #f3f4f6;
+}
+
+/**
+ * .nav-link.active - Estilo del link activo.
+ *
+ * Esta clase la agrega automáticamente routerLinkActive="active".
+ * Angular detecta qué link coincide con la URL actual
+ * y le agrega la clase "active".
+ *
+ * En React con NavLink harías:
+ *   className de isActive que retorna 'nav-link active'
+ */
+.nav-link.active {
+  color: #6366f1;
+  background-color: #eef2ff;
+}
+
+/* ============================================
+   CONTENIDO PRINCIPAL
+   ============================================ */
+.main-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}

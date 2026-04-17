@@ -1,1 +1,71 @@
 /* You can add global styles to this file, and also import other style files */
+/**
+ * styles.css - Estilos globales de la aplicación
+ * Ubicación: src/styles.css
+ *
+ * DIFERENCIA ENTRE styles.css Y app.css:
+ *
+ * styles.css → Estilos GLOBALES que afectan a TODA la app.
+ *              Aquí van resets, tipografía base, variables CSS.
+ *              Es como tu index.css o globals.css en React.
+ *
+ * app.css → Estilos ENCAPSULADOS del componente App.
+ *           Solo afectan al template de app.html.
+ *
+ * Cada componente tiene sus estilos encapsulados,
+ * pero styles.css es el único lugar donde defines
+ * estilos que cruzan las fronteras de los componentes.
+ *
+ * En React:
+ *   src/index.css → globals (reset, tipografía)
+ *   src/App.module.css → estilos de App
+ *
+ * En Angular:
+ *   src/styles.css → globals (reset, tipografía)
+ *   src/app/app.css → estilos de App (encapsulados)
+ */
+
+/* ============================================
+   RESET BÁSICO
+   Normaliza el comportamiento entre navegadores.
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   TIPOGRAFÍA BASE
+   ============================================ */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #1f2937;
+  background-color: #f0f2f5;
+  line-height: 1.6;
+}
+
+/* ============================================
+   ENLACES GLOBALES
+   ============================================ */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================
+   IMÁGENES RESPONSIVAS
+   ============================================ */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

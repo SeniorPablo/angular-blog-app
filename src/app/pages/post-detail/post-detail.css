@@ -1,0 +1,110 @@
+/**
+ * post-detail.css - Estilos de la página detalle de un post
+ * Ubicación: src/app/pages/post-detail/post-detail.css
+ *
+ * Layout de artículo con imagen hero, tipografía
+ * para lectura y enlace de retorno.
+ */
+
+:host {
+  display: block;
+}
+
+/* ============================================
+   ENLACE VOLVER
+   ============================================ */
+.back-link {
+  display: inline-block;
+  color: #6366f1;
+  text-decoration: none;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #4f46e5;
+}
+
+/* ============================================
+   ARTÍCULO
+   ============================================ */
+.post-detail {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.post-hero-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+/* ============================================
+   ENCABEZADO DEL POST
+   ============================================ */
+.post-header {
+  margin-bottom: 2rem;
+}
+
+.post-header h1 {
+  font-size: 2rem;
+  color: #1a1a2e;
+  margin: 0 0 1rem 0;
+  line-height: 1.3;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.post-author {
+  color: #6366f1;
+  font-weight: 500;
+}
+
+.meta-separator {
+  color: #d1d5db;
+}
+
+.post-date {
+  color: #9ca3af;
+}
+
+/* ============================================
+   CONTENIDO DEL POST
+   ============================================ */
+.post-body {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #374151;
+}
+
+.post-body p {
+  margin: 0 0 1.5rem 0;
+  white-space: pre-line;
+}
+
+/* ============================================
+   POST NO ENCONTRADO
+   ============================================ */
+.not-found {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.not-found h2 {
+  font-size: 1.5rem;
+  color: #1a1a2e;
+  margin: 0 0 0.5rem 0;
+}
+
+.not-found p {
+  color: #6b7280;
+  margin: 0 0 1.5rem 0;
+}

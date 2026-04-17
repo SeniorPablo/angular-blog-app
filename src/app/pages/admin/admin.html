@@ -1,0 +1,61 @@
+<!--
+  admin.html - Template de la página de administración
+  Ubicación: src/app/pages/admin/admin.html
+
+  Si estás viendo esta página, significa que el authGuard
+  permitió el acceso. En una app real, aquí tendrías
+  formularios para crear/editar/eliminar posts.
+
+  Por ahora es una página de demostración que confirma
+  que el guard funcionó correctamente.
+-->
+
+<section class="admin-page">
+
+  <header class="page-header">
+    <span class="admin-badge">🔐 Zona Protegida</span>
+    <h1>Panel de Administración</h1>
+    <p>Has pasado el guard de autenticación correctamente</p>
+  </header>
+
+  <div class="admin-content">
+
+    <div class="admin-card">
+      <h3>📊 Estadísticas</h3>
+      <p>4 posts publicados</p>
+      <p>3 autores activos</p>
+    </div>
+
+    <div class="admin-card">
+      <h3>📝 Acciones</h3>
+      <p>Crear nuevo post</p>
+      <p>Gestionar categorías</p>
+    </div>
+
+    <div class="admin-card">
+      <h3>👥 Usuarios</h3>
+      <p>Gestionar roles</p>
+      <p>Ver actividad</p>
+    </div>
+
+  </div>
+
+  <div class="admin-info">
+    <h2>¿Cómo funciona el Guard?</h2>
+    <p>
+      La ruta /admin está protegida con canActivate: [authGuard].
+      El guard se ejecuta ANTES de que Angular descargue este
+      componente. Si el guard retorna false, el código de esta
+      página ni siquiera viaja por la red.
+    </p>
+    <p>
+      En React, necesitarías un componente wrapper como
+      ProtectedRoute que verifica la autenticación y decide
+      si renderizar el children o redirigir. En Angular,
+      esta lógica vive separada en el guard.
+    </p>
+  </div>
+
+  <a routerLink="/" class="back-link">← Volver al Inicio</a>
+
+</section>
